@@ -1,0 +1,33 @@
+{
+  "name": "dsh-fish-xinhai",
+  "version": "0.7.1",
+  "description": "心海：fish 旁路长期记忆归档与检索补充层。离线副本隔离采集、SQLite 帧库、词法召回两步式动作面；不改本体 recall，不回写本体 events。",
+  "type": "module",
+  "main": "lib/zhongshu/index.js",
+  "exports": {
+    ".": "./lib/zhongshu/index.js",
+    "./client": "./lib/zhongshu/ui/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --import ./test/isolate-dsh-home.mjs --test"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "dependencies": {},
+  "dsh": {
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "license": "MIT"
+}

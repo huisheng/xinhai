@@ -1,0 +1,41 @@
+node_modules/
+
+# 私人数据一律不进库：本仓库只备份插件本体（源码 / 测试 / 文档 / 默认配置模板），
+# 唯一用途是插件出问题时按这里的最新提交回退。
+*.db
+*.db-wal
+*.db-shm
+*.bak
+*.bak*
+*.bak-*
+/archive/
+cold/
+logs/
+*.log
+*.jsonl
+*.zip
+*.7z
+.env
+.env.*
+
+# 本机实例配置（含个人路径 / 个人号；默认模板见 cordis.patch.yml）
+settings.json
+**/settings.json
+
+# 本机基准运行产物与草稿目录（含查询句 / 正文片段 / 报告，不进版本库）
+bench*/
+**/bench*/
+scripts/bench-cases.json
+scripts/bench-negatives.json
+scripts/bench-neg-attrib-detail.json
+scripts/*.log
+scripts/bench-*.json
+!scripts/bench-cases.example.json
+!scripts/bench-cases.template.json
+
+# 临时探针 / 一次性脚本产物
+scripts/_*.mjs
+scripts/reverse-cases.json
+scripts/*.tmp
+tmp/
+*.tmp

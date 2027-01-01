@@ -1,0 +1,97 @@
+# dsh-fish-xinhai：心海旁路记忆归档与检索补充层。
+# 分发安装时把本条目合进 profile 的 cordis.patch.yml；fishRoot / dshHome 按本机路径填。
+- insert:
+    - id: fish-xinhai
+      name: dsh-fish-xinhai
+      config:
+        # 路径约定（不传则回退 ~/.dsh-fish 与 ~/.dsh）。
+        fishRoot: "C:/Users/<you>/.dsh-fish"
+        dshHome: "C:/Users/<you>/.dsh"
+        # dataDir: "C:/Users/<you>/.dsh-fish/xinhai"
+        # timeZone: "Asia/Shanghai"
+
+        # 可选：起步阈值覆盖；缺项 / 非法值回退内核 DEFAULTS。以下均为示例，注释掉即用默认。
+        # budget:
+        #   list: 1500
+        #   find: 2000
+        #   read: 4000
+        #   state: 3000
+        #   windowMs: 600000
+        #   windowMaxChars: 12000
+        #   readClip: 160          # read 单条摘录字数
+        #   readPerTurn: 2         # read 每轮先给条数
+        #   resultLimit: 10        # list/find/quote 默认返回条数
+        #   resultLimitMax: 50     # list/find 条数硬顶（limit 也不超过它）
+        #   listClip: 60           # list 目录行摘录字数
+        #   findClip: 120          # find 命中行摘录字数
+        #   refClip: 120           # state 引用行摘录字数
+        #   aroundMin: -1          # read 翻轮方向下限（-1 可带下一轮；0 只本条）
+        #   aroundMax: 2           # read 翻轮方向上限（2 前后两轮都带）
+        #   findMs: 800            # find 时间预算（毫秒，0 = 不限时）
+        #   quote: 2500            # quote 原话精确查出口字数上限
+        #   quoteClip: 200         # quote 命中行正文摘录字数
+        # relevance:
+        #   minScore: 0.12   # 出厂档门槛；按 entry_count 自动取档（<8000 / ≥8000 满库档 0.30），显式写则优先
+        #   satK: 1.8        # BM25 饱和变换 K
+        #   weakBand: 1.2    # 压线带上限倍率；满库档自动取 1.4
+        #   marginGap: 0.25  # 首末分差拉开阈值：首条与末条分差 ≥ 此值判「首条突出」
+        #   coverageTagFloor: 0.3   # 覆盖率来路标注下限；只标注不过滤
+        #   coverageDemoteLambda: 0.3  # 覆盖率软降权强度（只压排序，不踢池）
+        #   phraseIdfFloor: 0      # 整段子串泛段 IDF 下限（0 = 不压制）
+        #   quoteHitGate: 8        # 原话精确查命中条数闸：超过只报「这几个字在 N 条里都有」
+        #   relaxFactor: 0.6        # 放宽轮系数；满库档自动取 1（不放宽）
+        #   bm25:
+        #     k1: 1.5        # 词频饱和（起步值，待标定）
+        #     b: 0.75        # 长度归一（起步值，待标定）
+        #   fusion:           # 各融合分量起步权重（待标定；身份单列在下面的 identity）
+        #     trigram: 0.2
+        #     tag: 0.4
+        #     recall: 1.0
+        #     entity: 0.8
+        #     phrase: 0.6
+        #   identity:         # 身份类型起步权重（七档：owner/heard/model/auto/plugin/external/unknown；待标定）
+        #     owner: 1.0
+        #     heard: 0.95
+        #     model: 1.0
+        #     auto: 0.6
+        #     plugin: 0.6
+        #     external: 0.5
+        #     unknown: 0.8
+
+        # 功能开关与本机词表（features / custom）已收口到 settings.json，只认这一处：
+        #   $DSH_HOME/state/dsh-fish-xinhai/settings.json
+        # 这两个段落写在 patch 里不再生效；启动时会尝试把缺的键搬进 settings 并告警。
+        # 面板里改或直接编辑该文件即可。
+        # 归簇回填延迟（毫秒）：开库后延迟一次性触发，不挡首查；仅调谐用，非功能开关。
+        # reclusterDelayMs: 1500
+
+        # 采集范围 cwd 前缀白名单；空数组 = 默认只采 fishRoot 目录树下会话，其他 workspace 私聊不入库。
+        # collect:
+        #   scope: []
+
+        # 检索可见目录前缀白名单（只放宽主人侧检索能翻到哪些工作区，与上面 collect.scope 各管各的）；
+        # 前缀匹配（树下都算），空数组 = 只看当前目录；群聊外人侧不享受本名单。
+        # workspace:
+        #   allowlist: []
+
+        # 受众名单（只认稳定 QQ 号，昵称不参与匹配）；出厂都为空。
+        # whitelist 白名单：除当前群 heard 外，可跨群看到本人发言与被 @ 的条目；
+        # blacklist 黑名单：其条目在外人侧一律隐藏。
+        # audience:
+        #   whitelist: []
+        #   blacklist: []
+
+        # 自动采集三条触发源（独立于 features）：出厂全开，与本体装配同值；关掉就不挂监听、不起定时器。
+        # autoCollect:
+        #   onCompaction: true     # 压缩落定后补采
+        #   onTurnEnd: true        # 轮次落定后采（去抖见 eventTriggerSeconds）
+        #   onIdleScan: true       # 静止轮询兜底
+        #   eventTriggerSeconds: 180
+        #   idleHours: 1
+        #   scanIntervalMs: 1800000
+        #   batchSize: 5
+        #   # 自动冷存清理：只清冷存副本，绝不自动删库内条目；库条目连带删除只能 gc 手动显式带参。
+        #   gc:
+        #     autoGcEnabled: false   # 自动清理总开关；关则采集收尾后不跑
+        #     gcMaxBytesMb: 0        # 冷存总量阈值（MB），0 = 不按大小清
+        #     gcOlderDays: 0         # 保留天数，0 = 不按日期清
